@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Source_Serif_4 } from "next/font/google";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { Analytics } from "@/components/layout/Analytics";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -14,6 +15,10 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Life Coach, English Educator, Trainer & Speaker`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: `${site.name} Portfolio`,
+  icons: {
+    icon: [{ url: "/images/brand/favicon.png", type: "image/png" }],
+    shortcut: "/images/brand/favicon.png",
+  },
   authors: [{ name: site.name }],
   creator: site.name,
 };
@@ -34,11 +39,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en" className={`${manrope.variable} ${sourceSerif.variable}`}>
-      <body>
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <BackToTop />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema).replace(/</g, "\\u003c") }} />
       </body>

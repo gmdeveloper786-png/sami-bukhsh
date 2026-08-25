@@ -48,7 +48,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="home-hero__portrait">
-            <span className="portrait-label">Karachi<br />Pakistan</span>
+            <span className="portrait-label">Karachi Pakistan</span>
             <div className="portrait-frame">
               <Image src="/images/sami/sami-hero.webp" alt="Sami Bukhsh in a navy suit" fill priority sizes="(max-width: 850px) 88vw, 38vw" />
             </div>

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail, MapPin, MessageCircleMore, Phone } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { navigation } from "@/content/navigation";
@@ -10,8 +11,15 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
-          <span className="brand__mark brand__mark--light" aria-hidden="true">SB</span>
-          <h2>Sami Bukhsh</h2>
+          <Link className="footer-brand-link" href="/" aria-label="Sami Bukhsh home">
+            <Image
+              className="brand__logo brand__logo--footer"
+              src="/images/brand/footer.png"
+              alt="Sami Bukhsh"
+              width={2172}
+              height={724}
+            />
+          </Link>
           <p>{site.positioning}</p>
           <p className="site-footer__note">Coaching, learning, and communication shaped with purpose.</p>
         </div>

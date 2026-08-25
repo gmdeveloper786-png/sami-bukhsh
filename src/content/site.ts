@@ -10,7 +10,7 @@ export const site = {
     "Sami Bukhsh is a life coach, English language educator, trainer, and public speaker helping people communicate with clarity, grow with purpose, and lead with confidence.",
   location: "Karachi, Pakistan",
   contact: {
-    email: "samibukhsh@yahoo.com",
+    email: "samibukhshofficial@gmail.com",
     phoneDisplay: "+92 300 2134328",
     phoneHref: "+923002134328",
     whatsapp: "https://wa.me/923002134328",

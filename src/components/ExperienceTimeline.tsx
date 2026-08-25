@@ -6,7 +6,7 @@ export function ExperienceTimeline({ detailed = false }: { detailed?: boolean })
   return (
     <div className={`experience-timeline${detailed ? " experience-timeline--detailed" : ""}`}>
       {visibleExperience.map((item, index) => (
-        <article key={item.role} className="experience-item">
+        <article key={`${item.role}-${item.organisation}`} className="experience-item">
           <div className="experience-item__marker"><span aria-hidden="true">0{index + 1}</span></div>
           <p className="experience-item__period">{item.period}</p>
           <h3>{item.role}</h3>

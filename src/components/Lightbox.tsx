@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 export type LightboxItem = {
   src: string;
@@ -55,7 +56,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
     };
   }, [activeIndex, items.length, onClose, onNavigate]);
 
-  return (
+  return createPortal(
     <div className="lightbox-backdrop" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose();
     }}>
@@ -78,6 +79,7 @@ export function Lightbox({ items, activeIndex, onClose, onNavigate }: LightboxPr
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

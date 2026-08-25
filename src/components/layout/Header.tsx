@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -10,15 +11,42 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 28);
-    onScroll();
+    let lastScrollY = window.scrollY;
+    let frame = 0;
+
+    const updateHeader = () => {
+      const currentScrollY = Math.max(window.scrollY, 0);
+      const distance = currentScrollY - lastScrollY;
+
+      setCompact(currentScrollY > 28);
+
+      if (open || currentScrollY <= 24) {
+        setHidden(false);
+        lastScrollY = currentScrollY;
+      } else if (Math.abs(distance) >= 6) {
+        setHidden(distance > 0 && currentScrollY > 110);
+        lastScrollY = currentScrollY;
+      }
+      frame = 0;
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateHeader);
+    };
+
+    updateHeader();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -56,11 +84,17 @@ export function Header() {
 
   return (
     <>
-      <header className={`site-header${compact ? " site-header--compact" : ""}`}>
+      <header className={`site-header${compact ? " site-header--compact" : ""}${hidden ? " site-header--hidden" : ""}`}>
         <div className="container site-header__inner">
           <Link className="brand" href="/" aria-label="Sami Bukhsh home">
-            <span className="brand__mark" aria-hidden="true">SB</span>
-            <span className="brand__name">Sami Bukhsh</span>
+            <Image
+              className="brand__logo brand__logo--header"
+              src="/images/brand/logo.png"
+              alt="Sami Bukhsh"
+              width={2172}
+              height={724}
+              priority
+            />
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navigation.map((item) => (
@@ -89,7 +123,15 @@ export function Header() {
         }}>
           <div id="mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
             <div className="mobile-menu__top">
-              <span className="brand__name">Sami Bukhsh</span>
+              <Link href="/" aria-label="Sami Bukhsh home" onClick={() => setOpen(false)}>
+                <Image
+                  className="brand__logo brand__logo--mobile"
+                  src="/images/brand/mobile-header.png"
+                  alt="Sami Bukhsh"
+                  width={2172}
+                  height={724}
+                />
+              </Link>
               <button ref={closeButtonRef} className="menu-button" type="button" aria-label="Close navigation" onClick={() => setOpen(false)}>
                 <X aria-hidden="true" />
               </button>

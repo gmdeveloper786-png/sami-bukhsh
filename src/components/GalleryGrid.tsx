@@ -32,7 +32,8 @@ export function GalleryGrid({ items, preview = false }: { items: GalleryItem[]; 
         <div className="gallery-filters" aria-label="Filter gallery">
           {galleryCategories.map((item) => (
             <button key={item} type="button" aria-pressed={category === item} onClick={() => { setCategory(item); setActiveIndex(null); }}>
-              {item}
+              <span>{item}</span>
+              <small>{item === "All" ? items.length : items.filter((entry) => entry.category === item).length}</small>
             </button>
           ))}
         </div>
