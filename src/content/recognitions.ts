@@ -1,0 +1,55 @@
+import type { GalleryItem } from "@/content/gallery";
+
+export const recognitions: GalleryItem[] = [
+  {
+    src: "/images/recognition/sep-leadership-recognition.jpg",
+    alt: "Sami Bukhsh receiving recognition for his contribution to the Skills Enhancement Programme",
+    title: "Leadership recognition",
+    category: "Recognition",
+    width: 2048,
+    height: 1365,
+  },
+  {
+    src: "/images/recognition/fgrf-appreciation-trophy.jpg",
+    alt: "FGRF appreciation trophy presented to Sami Bukhsh",
+    title: "FGRF appreciation trophy",
+    category: "Recognition",
+    width: 924,
+    height: 2048,
+    position: "50% 36%",
+  },
+  {
+    src: "/images/recognition/coaching-certification.jpg",
+    alt: "Sami Bukhsh receiving a professional coaching certificate",
+    title: "Professional coaching recognition",
+    category: "Recognition",
+    width: 985,
+    height: 1280,
+    position: "50% 36%",
+  },
+  {
+    src: "/images/recognition/professional-recognition.jpg",
+    alt: "Sami Bukhsh receiving an award at a professional event",
+    title: "Professional contribution",
+    category: "Recognition",
+    width: 1599,
+    height: 899,
+  },
+  {
+    src: "/images/recognition/speech-contest-recognition.jpg",
+    alt: "Sami Bukhsh receiving recognition at an English speech contest",
+    title: "Speech contest recognition",
+    category: "Recognition",
+    width: 2048,
+    height: 1365,
+  },
+  {
+    src: "/images/recognition/author-recognition.jpg",
+    alt: "Sami Bukhsh being presented with a book during a professional recognition moment",
+    title: "Author and learning recognition",
+    category: "Recognition",
+    width: 1171,
+    height: 1280,
+    position: "50% 34%",
+  },
+];
